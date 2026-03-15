@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dax Dudhat — Chemical Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --em:#10b981;--em2:#059669;--em3:#34d399;
+  --glow:rgba(16,185,129,.35);--glow-s:rgba(16,185,129,.10);
+  --bg:#050908;--bg2:#090f0c;--bg3:#0d1610;
+  --card:#0d1710;--card2:#111e15;
+  --border:rgba(16,185,129,.18);--border2:rgba(16,185,129,.08);
+  --text:#dff0e8;--text2:#8aab97;--text3:#496357;
+  --r:16px;--rs:10px;
+  --fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+  --tr:.35s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none}
+a{text-decoration:none;color:inherit}ul{list-style:none}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--em2);border-radius:10px}
+::selection{background:var(--glow);color:var(--em3)}
+
+/* CURSOR */
+#cd,#cr{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border-radius:50%}
+#cd{width:6px;height:6px;background:var(--em)}
+#cr{width:32px;height:32px;border:1.5px solid var(--em);opacity:.55;transition:width .25s,height .25s,opacity .25s}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:1rem 6%;background:rgba(5,9,8,.7);backdrop-filter:blur(18px);border-bottom:1px solid var(--border2);transition:background var(--tr)}
+nav.scrolled{background:rgba(5,9,8,.95);box-shadow:0 2px 30px rgba(0,0,0,.5)}
+.logo{font-family:var(--fd);font-size:1.45rem;font-weight:800;color:#fff}.dot{color:var(--em)}
+.nl{display:flex;gap:1.8rem;align-items:center}
+.nl a{font-size:.78rem;font-weight:500;color:var(--text2);letter-spacing:.06em;text-transform:uppercase;position:relative;transition:color var(--tr)}
+.nl a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--em);transition:width var(--tr)}
+.nl a:hover{color:var(--em)}.nl a:hover::after{width:100%}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hbg span{display:block;width:22px;height:2px;background:var(--text);transition:var(--tr)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 6%;padding-top:80px}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(16,185,129,.03)1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,.03)1px,transparent 1px);background-size:55px 55px;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none}
+.o1{width:480px;height:480px;background:radial-gradient(circle,rgba(16,185,129,.22)0%,transparent 70%);top:-120px;left:-80px;animation:of 9s ease-in-out infinite}
+.o2{width:380px;height:380px;background:radial-gradient(circle,rgba(5,150,105,.15)0%,transparent 70%);bottom:-80px;right:-40px;animation:of 11s ease-in-out infinite reverse}
+@keyframes of{0%,100%{transform:translate(0,0)}50%{transform:translate(25px,18px)}}
+.hc{max-width:1260px;margin:0 auto;width:100%;display:flex;flex-direction:column;align-items:flex-start}
+.htag{display:inline-flex;align-items:center;gap:.55rem;font-size:.75rem;font-weight:600;color:var(--em);letter-spacing:.1em;text-transform:uppercase;background:var(--glow-s);border:1px solid var(--border);padding:.38rem 1rem;border-radius:100px;margin-bottom:1.5rem}
+.tdot{width:7px;height:7px;border-radius:50%;background:var(--em);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+.hname{font-family:var(--fd);font-size:clamp(3.2rem,6.5vw,6rem);font-weight:800;line-height:1;letter-spacing:-2px;color:#fff;margin-bottom:.45rem}
+.hname .ha{-webkit-text-stroke:2px var(--em);color:transparent;display:block}
+.htitle{font-size:.95rem;color:var(--text2);margin-bottom:1.4rem;letter-spacing:.02em}
+.sep{color:var(--em);margin:0 .3rem}
+.hdesc{font-size:1rem;line-height:1.85;color:var(--text2);max-width:680px;margin-bottom:2.4rem}
+.hcta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.bp{display:inline-flex;align-items:center;gap:.55rem;background:var(--em);color:#000;font-family:var(--fd);font-weight:700;font-size:.88rem;padding:.82rem 1.9rem;border-radius:100px;transition:var(--tr);box-shadow:0 0 24px rgba(16,185,129,.32)}
+.bp:hover{background:var(--em3);box-shadow:0 0 44px rgba(52,211,153,.5);transform:translateY(-2px)}
+.bs{display:inline-flex;align-items:center;gap:.55rem;background:transparent;color:var(--em);font-family:var(--fd);font-weight:700;font-size:.88rem;padding:.82rem 1.9rem;border-radius:100px;border:1.5px solid var(--em);transition:var(--tr)}
+.bs:hover{background:var(--glow-s);box-shadow:0 0 24px var(--glow);transform:translateY(-2px)}
+.hstats{display:flex;align-items:center;gap:1.8rem}
+.st{display:flex;flex-direction:column}
+.sn{font-family:var(--fd);font-size:1.7rem;font-weight:800;color:var(--em);line-height:1}
+.sl{font-size:.72rem;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-top:.2rem}
+.sdv{width:1px;height:38px;background:var(--border)}
+
+
+.scr{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%)}
+.scr span{display:block;width:1.5px;height:48px;background:linear-gradient(to bottom,var(--em),transparent);animation:sc 2s ease-in-out infinite}
+@keyframes sc{0%{opacity:0;transform:scaleY(0) translateY(-10px)}50%{opacity:1}100%{opacity:0;transform:scaleY(1) translateY(10px)}}
+
+/* SECTIONS */
+.sec{padding:7rem 6%;position:relative}
+.con{max-width:1200px;margin:0 auto}
+.slbl{display:flex;align-items:center;gap:.75rem;font-size:.73rem;font-weight:600;color:var(--em);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.9rem}
+.ll{display:block;width:28px;height:1.5px;background:var(--em)}
+.sh{font-family:var(--fd);font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:800;letter-spacing:-1px;line-height:1.15;color:#fff;margin-bottom:2.8rem}
+.shc{text-align:center}
+.s2{background:var(--bg2)}
+
+/* ABOUT */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:3.8rem;align-items:start}
+.at{font-size:.97rem;line-height:1.88;color:var(--text2);margin-bottom:1.4rem}
+.aic{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.8rem}
+.ic{display:flex;align-items:center;gap:.75rem;background:var(--card);border:1px solid var(--border2);border-radius:var(--rs);padding:.85rem 1rem;transition:border-color var(--tr),transform var(--tr)}
+.ic:hover{border-color:var(--border);transform:translateY(-2px)}
+.ic i{width:34px;height:34px;border-radius:8px;background:var(--glow-s);display:flex;align-items:center;justify-content:center;color:var(--em);font-size:.85rem;flex-shrink:0}
+.ic div{display:flex;flex-direction:column}
+.ic strong{font-size:.84rem;font-weight:600;color:var(--text)}
+.ic span{font-size:.72rem;color:var(--text3);margin-top:.1rem}
+.ar{display:flex;flex-direction:column;gap:1.1rem}
+.afc{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1.4rem;transition:border-color var(--tr),transform var(--tr),box-shadow var(--tr)}
+.afc:hover{border-color:var(--em);transform:translateX(5px);box-shadow:-4px 0 18px var(--glow)}
+.fi{width:42px;height:42px;border-radius:9px;background:var(--glow-s);display:flex;align-items:center;justify-content:center;color:var(--em);font-size:1rem;margin-bottom:.9rem}
+.afc h3{font-family:var(--fd);font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.4rem}
+.afc p{font-size:.87rem;line-height:1.72;color:var(--text2)}
+
+/* SKILLS */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:2.8rem}
+.scat{font-family:var(--fd);font-size:.95rem;font-weight:700;color:var(--em);display:flex;align-items:center;gap:.55rem;margin-bottom:1.6rem}
+.sbl{display:flex;flex-direction:column;gap:1.2rem}
+.sbi{}
+.sbt{display:flex;justify-content:space-between;font-size:.85rem;color:var(--text2);margin-bottom:.45rem}
+.pct{color:var(--em);font-weight:600}
+.bt{height:5px;background:var(--card2);border-radius:100px;overflow:hidden}
+.bf{height:100%;background:linear-gradient(90deg,var(--em2),var(--em3));border-radius:100px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1);box-shadow:0 0 10px var(--glow)}
+.tts{display:flex;flex-wrap:wrap;gap:.75rem}
+.tt{display:inline-flex;align-items:center;gap:.45rem;background:var(--card);border:1px solid var(--border2);color:var(--text2);font-size:.83rem;padding:.52rem .95rem;border-radius:100px;transition:all var(--tr);cursor:default}
+.tt i{color:var(--em);font-size:.75rem}
+.tt:hover{border-color:var(--em);color:var(--em3);background:var(--glow-s);box-shadow:0 0 14px var(--glow);transform:translateY(-2px)}
+
+/* PROJECTS */
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.pc{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1.7rem;position:relative;overflow:hidden;transition:all var(--tr);display:flex;flex-direction:column;gap:.75rem}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--em),transparent);opacity:0;transition:opacity var(--tr)}
+.pc:hover{border-color:var(--border);transform:translateY(-5px);box-shadow:0 18px 45px rgba(0,0,0,.4),0 0 28px var(--glow)}
+.pc:hover::before{opacity:1}
+.pn{font-family:var(--fd);font-size:2.8rem;font-weight:800;color:var(--border2);line-height:1;position:absolute;top:.9rem;right:1.1rem}
+.pi{width:42px;height:42px;border-radius:9px;background:var(--glow-s);display:flex;align-items:center;justify-content:center;color:var(--em);font-size:1rem}
+.pc h3{font-family:var(--fd);font-size:.95rem;font-weight:700;color:#fff;line-height:1.3}
+.pd{font-size:.85rem;line-height:1.78;color:var(--text2)}
+.ptg{display:flex;flex-wrap:wrap;gap:.45rem}
+.ptg span{font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--em);background:var(--glow-s);padding:.22rem .65rem;border-radius:100px}
+.pl{font-size:.78rem;color:var(--text3);border-top:1px solid var(--border2);padding-top:.72rem;margin-top:auto;display:flex;align-items:flex-start;gap:.45rem;line-height:1.6}
+.pl i{color:var(--em2);margin-top:2px;flex-shrink:0}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:2.8rem}
+.tl::before{content:'';position:absolute;left:17px;top:0;bottom:0;width:1.5px;background:linear-gradient(to bottom,var(--em),transparent)}
+.tli{position:relative;margin-bottom:2.8rem}
+.tli:last-child{margin-bottom:0}
+.tld{position:absolute;left:-44px;top:1.4rem;width:34px;height:34px;border-radius:50%;background:var(--em);display:flex;align-items:center;justify-content:center;color:#000;font-size:.8rem;z-index:1;box-shadow:0 0 18px var(--glow)}
+.tld.so{background:var(--card2);border:2px solid var(--em);color:var(--em);box-shadow:none}
+.tlc{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1.8rem;transition:all var(--tr)}
+.tlc:hover{border-color:var(--border);box-shadow:0 0 30px var(--glow);transform:translateX(4px)}
+.tlh{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.1rem}
+.tlh h3{font-family:var(--fd);font-size:1.1rem;font-weight:700;color:#fff}
+.tlr{font-size:.82rem;color:var(--em);margin-top:.25rem}
+.tlbg{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .85rem;border-radius:100px;flex-shrink:0}
+.ind{background:var(--glow-s);color:var(--em);border:1px solid var(--border)}
+.soc{background:rgba(99,102,241,.1);color:#a5b4fc;border:1px solid rgba(99,102,241,.2)}
+.tld2{font-size:.9rem;line-height:1.82;color:var(--text2);margin-bottom:1.1rem}
+.tlts{display:flex;flex-wrap:wrap;gap:.55rem}
+.tlts span{font-size:.76rem;color:var(--text2);background:var(--bg3);border:1px solid var(--border2);padding:.28rem .75rem;border-radius:6px;display:inline-flex;align-items:center;gap:.38rem}
+.tlts span i{color:var(--em);font-size:.65rem}
+
+/* CERTS */
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.cc{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1.7rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.75rem;transition:all var(--tr);position:relative;overflow:hidden}
+.cc::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,var(--glow-s),transparent 68%);opacity:0;transition:opacity var(--tr)}
+.cc:hover{border-color:var(--em);transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 22px var(--glow)}
+.cc:hover::after{opacity:1}
+.ci{width:52px;height:52px;border-radius:13px;background:var(--glow-s);display:flex;align-items:center;justify-content:center;color:var(--em);font-size:1.35rem;position:relative;z-index:1}
+.cc h3{font-family:var(--fd);font-size:.9rem;font-weight:700;color:#fff;position:relative;z-index:1}
+.cc p{font-size:.8rem;line-height:1.7;color:var(--text2);position:relative;z-index:1}
+.ciss{display:inline-flex;align-items:center;gap:.38rem;font-size:.72rem;font-weight:600;color:var(--em);background:var(--glow-s);padding:.28rem .75rem;border-radius:100px;position:relative;z-index:1}
+
+/* VISITS */
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem}
+.vc{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;transition:all var(--tr)}
+.vc:hover{border-color:var(--border);transform:translateY(-4px);box-shadow:0 18px 45px rgba(0,0,0,.4),0 0 22px var(--glow)}
+.vi{height:165px;display:flex;align-items:center;justify-content:center}
+.amul{background:linear-gradient(135deg,#0b2718,#0e3824,#091d14)}
+.iff{background:linear-gradient(135deg,#0c2215,#102d1c,#081808)}
+.vo{width:65px;height:65px;border-radius:50%;background:var(--glow-s);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:var(--em)}
+.vb{padding:1.4rem}
+.vb h3{font-family:var(--fd);font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.28rem}
+.vloc{font-size:.8rem;color:var(--em);margin-bottom:.75rem;display:flex;align-items:center;gap:.38rem}
+.vdesc{font-size:.85rem;line-height:1.75;color:var(--text2);margin-bottom:.9rem}
+.vtg{display:flex;flex-wrap:wrap;gap:.45rem}
+.vtg span{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--em);background:var(--glow-s);padding:.22rem .65rem;border-radius:100px}
+
+/* CONTACT */
+.csub{text-align:center;font-size:.97rem;color:var(--text2);max-width:480px;margin:-1.5rem auto 2.8rem;line-height:1.75}
+.cog{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
+.cocd{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:1.9rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.65rem;transition:all var(--tr)}
+.cocd:hover{border-color:var(--em);transform:translateY(-5px);box-shadow:0 14px 35px rgba(0,0,0,.4),0 0 18px var(--glow)}
+.coic{width:50px;height:50px;border-radius:50%;background:var(--em);display:flex;align-items:center;justify-content:center;color:#000;font-size:1rem}
+.cocd h4{font-family:var(--fd);font-size:.78rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.08em}
+.cocd a,.cocd span{font-size:.87rem;color:var(--text2);word-break:break-all;transition:color var(--tr)}
+.cocd a:hover{color:var(--em)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border2);padding:2.2rem 6%}
+.fin{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.flo{font-family:var(--fd);font-size:1.25rem;font-weight:800;color:#fff}
+.ft{font-size:.82rem;color:var(--text3)}
+.fso{display:flex;gap:.9rem}
+.fso a{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:.85rem;transition:all var(--tr)}
+.fso a:hover{border-color:var(--em);color:var(--em);background:var(--glow-s)}
+.fc{font-size:.74rem;color:var(--text3)}
+
+/* FADE */
+.fu{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fu.vis{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.pg{grid-template-columns:repeat(2,1fr)}.cg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .hc{grid-template-columns:1fr;gap:2.8rem}
+  .hpw{order:-1}.hpr{width:220px;height:220px}
+  .ag{grid-template-columns:1fr}.sg{grid-template-columns:1fr}
+  .cog{grid-template-columns:repeat(2,1fr)}.vg{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  nav{padding:.9rem 5%}
+  .nl{display:none;position:fixed;top:58px;left:0;right:0;background:rgba(5,9,8,.98);backdrop-filter:blur(20px);flex-direction:column;padding:1.8rem;gap:1.4rem;border-bottom:1px solid var(--border2)}
+  .nl.open{display:flex}.hbg{display:flex}
+  .hname{font-size:2.8rem}.pg{grid-template-columns:1fr}.cg{grid-template-columns:1fr}
+  .cog{grid-template-columns:1fr}.aic{grid-template-columns:1fr}
+  .tl{padding-left:2rem}.tld{left:-36px;width:28px;height:28px;font-size:.7rem}
+  .tlh{flex-direction:column;gap:.4rem}
+  #cd,#cr{display:none}body{cursor:auto}
+  .b1,.b2{display:none}
+  .hstats{gap:1rem}.sn{font-size:1.35rem}
+}
+@media(max-width:480px){.sec{padding:5rem 5%}.hcta{flex-direction:column}.bp,.bs{justify-content:center}}
+</style>
+</head>
+<body>
+
+<div id="cd"></div><div id="cr"></div>
+
+<nav id="nav">
+  <div class="logo">DD<span class="dot">.</span></div>
+  <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+  <ul class="nl" id="nl">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#visits">Visits</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hgrid"></div>
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="hc">
+    <div>
+      <p class="htag"><span class="tdot"></span>Available for Internships &amp; Collaborations</p>
+      <h1 class="hname">Dax<span class="ha">Dudhat</span></h1>
+      <p class="htitle">Chemical Engineering Student<span class="sep">·</span>Process Thinker<span class="sep">·</span>Industry-Ready</p>
+      <p class="hdesc">A 3rd-year Chemical Engineering student at PDEU with hands-on familiarity with industrial chemical environments, rooted in a family legacy of manufacturing. I approach engineering with practical curiosity — bridging textbook fundamentals with real-world process understanding.</p>
+      <div class="hcta">
+        <a href="#contact" class="bp"><i class="fas fa-paper-plane"></i> Get in Touch</a>
+        <a href="#" class="bs" download><i class="fas fa-download"></i> Resume</a>
+      </div>
+      <div class="hstats">
+        <div class="st"><span class="sn">3rd</span><span class="sl">Year B.Tech</span></div>
+        <div class="sdv"></div>
+        <div class="st"><span class="sn">5+</span><span class="sl">Projects</span></div>
+        <div class="sdv"></div>
+        <div class="st"><span class="sn">2</span><span class="sl">Internships</span></div>
+        <div class="sdv"></div>
+        <div class="st"><span class="sn">4</span><span class="sl">Certifications</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="scr"><span></span></div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="sec s2" id="about">
+  <div class="con">
+    <div class="slbl"><span class="ll"></span>About Me</div>
+    <div class="ag">
+      <div>
+        <h2 class="sh">Engineering mind<br>with industrial roots.</h2>
+        <p class="at">I am a third-year B.Tech Chemical Engineering student at Pandit Deendayal Energy University (PDEU), Gandhinagar. My engineering journey is shaped by a deep personal connection to the chemical industry — growing up in a family business dealing in dyes, pharmaceuticals, and solvents gave me an early, hands-on intuition for how chemical manufacturing truly works beyond the classroom.</p>
+        <p class="at">I am genuinely passionate about process engineering, chemical dyes, and pharmaceutical manufacturing. Rather than being driven purely by marks, I prioritise building real understanding — of systems, of reactions, of why processes behave the way they do. I believe curiosity and persistence are more powerful than any formula, and I bring an optimistic problem-solving mindset to everything I study and practise.</p>
+        <div class="aic">
+          <div class="ic fu"><i class="fas fa-graduation-cap"></i><div><strong>PDEU, Gandhinagar</strong><span>B.Tech Chemical Eng.</span></div></div>
+          <div class="ic fu"><i class="fas fa-star"></i><div><strong>CGPA 6.2</strong><span>Till 5th Semester</span></div></div>
+          <div class="ic fu"><i class="fas fa-map-marker-alt"></i><div><strong>Gujarat, India</strong><span>Gandhinagar</span></div></div>
+          <div class="ic fu"><i class="fas fa-industry"></i><div><strong>Industry Background</strong><span>Dyes · Pharma · Solvents</span></div></div>
+        </div>
+      </div>
+      <div class="ar">
+        <div class="afc fu"><div class="fi"><i class="fas fa-atom"></i></div><h3>Process Engineering</h3><p>Deep interest in how industrial chemical processes are designed, optimised, and scaled for real-world production environments.</p></div>
+        <div class="afc fu"><div class="fi"><i class="fas fa-pills"></i></div><h3>Pharma &amp; Dye Manufacturing</h3><p>First-hand exposure through family business in chemical manufacturing — dyes, pharmaceuticals, and solvent systems.</p></div>
+        <div class="afc fu"><div class="fi"><i class="fas fa-lightbulb"></i></div><h3>Practical Curiosity</h3><p>Values hands-on learning and real understanding over rote study, always asking "why" and "how" behind every process.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section class="sec" id="skills">
+  <div class="con">
+    <div class="slbl"><span class="ll"></span>Skills</div>
+    <h2 class="sh shc">Technical Competencies</h2>
+    <div class="sg">
+      <div>
+        <h3 class="scat"><i class="fas fa-laptop-code"></i> Software Skills</h3>
+        <div class="sbl">
+          <div class="sbi fu" data-p="90"><div class="sbt"><span>Microsoft Excel</span><span class="pct">90%</span></div><div class="bt"><div class="bf"></div></div></div>
+          <div class="sbi fu" data-p="55"><div class="sbt"><span>Aspen Plus (Basic)</span><span class="pct">55%</span></div><div class="bt"><div class="bf"></div></div></div>
+          <div class="sbi fu" data-p="50"><div class="sbt"><span>MATLAB (Basic)</span><span class="pct">50%</span></div><div class="bt"><div class="bf"></div></div></div>
+          <div class="sbi fu" data-p="60"><div class="sbt"><span>Process Simulation Basics</span><span class="pct">60%</span></div><div class="bt"><div class="bf"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="scat"><i class="fas fa-flask"></i> Technical Skills</h3>
+        <div class="tts">
+          <span class="tt fu"><i class="fas fa-thermometer-half"></i> Heat Transfer Analysis</span>
+          <span class="tt fu"><i class="fas fa-water"></i> Distillation Fundamentals</span>
+          <span class="tt fu"><i class="fas fa-atom"></i> Reaction Kinetics</span>
+          <span class="tt fu"><i class="fas fa-tint"></i> Fluid Mechanics</span>
+          <span class="tt fu"><i class="fas fa-calculator"></i> Process Calculations</span>
+          <span class="tt fu"><i class="fas fa-microscope"></i> Laboratory Experimentation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section class="sec s2" id="projects">
+  <div class="con">
+    <div class="slbl"><span class="ll"></span>Projects</div>
+    <h2 class="sh shc">Engineering Projects</h2>
+    <div class="pg">
+      <div class="pc fu"><div class="pn">01</div><div class="pi"><i class="fas fa-temperature-high"></i></div><h3>Heat Exchanger Performance Analysis</h3><p class="pd">Studied heat transfer coefficients using a double pipe heat exchanger setup. Applied the LMTD method for performance evaluation and gained insight into industrial heat exchanger design and sizing.</p><div class="ptg"><span>Heat Transfer</span><span>LMTD</span><span>Thermal Eng.</span></div><div class="pl"><i class="fas fa-book-open"></i> LMTD method · Industrial HX basics · Overall heat transfer coefficient</div></div>
+      <div class="pc fu"><div class="pn">02</div><div class="pi"><i class="fas fa-wine-bottle"></i></div><h3>Distillation of Binary Mixture</h3><p class="pd">Performed separation of an ethanol-water mixture. Analysed vapor-liquid equilibrium (VLE) data and evaluated distillation column efficiency at different reflux conditions.</p><div class="ptg"><span>VLE</span><span>Separation</span><span>Distillation</span></div><div class="pl"><i class="fas fa-book-open"></i> VLE principles · Column efficiency · Reflux ratio effects</div></div>
+      <div class="pc fu"><div class="pn">03</div><div class="pi"><i class="fas fa-filter"></i></div><h3>Adsorption of Dye Using Activated Carbon</h3><p class="pd">Conducted a dye removal experiment using activated carbon. Studied adsorption isotherms and explored applications in industrial wastewater treatment processes.</p><div class="ptg"><span>Adsorption</span><span>Wastewater</span><span>Dye Chem.</span></div><div class="pl"><i class="fas fa-book-open"></i> Adsorption isotherms · Wastewater treatment · Activated carbon</div></div>
+      <div class="pc fu"><div class="pn">04</div><div class="pi"><i class="fas fa-tachometer-alt"></i></div><h3>Reynolds Number Determination</h3><p class="pd">Designed and executed a fluid flow experiment to determine Reynolds numbers. Identified laminar-to-turbulent transition behaviour and validated theoretical predictions experimentally.</p><div class="ptg"><span>Fluid Mechanics</span><span>Reynolds No.</span><span>Flow Analysis</span></div><div class="pl"><i class="fas fa-book-open"></i> Laminar vs turbulent flow · Experimental validation · Pipe flow</div></div>
+      <div class="pc fu"><div class="pn">05</div><div class="pi"><i class="fas fa-radiation"></i></div><h3>Reaction Rate Kinetics Study</h3><p class="pd">Investigated the effect of temperature on reaction rate. Calculated activation energy using the Arrhenius equation and gained understanding of temperature-governed reaction behaviour in reactors.</p><div class="ptg"><span>Kinetics</span><span>Arrhenius</span><span>Reactor Design</span></div><div class="pl"><i class="fas fa-book-open"></i> Activation energy · Arrhenius equation · Temperature-rate relationship</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section class="sec" id="experience">
+  <div class="con">
+    <div class="slbl"><span class="ll"></span>Experience</div>
+    <h2 class="sh shc">Internships</h2>
+    <div class="tl">
+      <div class="tli fu">
+        <div class="tld"><i class="fas fa-industry"></i></div>
+        <div class="tlc">
+          <div class="tlh"><div><h3>Kemcolour International Pvt. Ltd.</h3><p class="tlr">Industrial Internship — Chemical Manufacturing</p></div><span class="tlbg ind">Industry</span></div>
+          <p class="tld2">Gained direct, practical exposure to the operations of a chemical manufacturing facility focused on dye and solvent production. Observed the full lifecycle of industrial operations — from raw material handling to final product quality checks. This internship bridged the gap between theoretical chemical engineering concepts and the practical realities of industrial production. Developed appreciation for process safety, quality control, and operational efficiency in a real manufacturing context.</p>
+          <div class="tlts"><span><i class="fas fa-check"></i> Chemical Manufacturing</span><span><i class="fas fa-check"></i> Dye &amp; Solvent Operations</span><span><i class="fas fa-check"></i> Industry Exposure</span><span><i class="fas fa-check"></i> Process Understanding</span></div>
+        </div>
+      </div>
+      <div class="tli fu">
+        <div class="tld so"><i class="fas fa-hands-helping"></i></div>
+        <div class="tlc">
+          <div class="tlh"><div><h3>CSSI Internship — Lions International NGO</h3><p class="tlr">Social Service Internship — Community Engagement</p></div><span class="tlbg soc">Social</span></div>
+          <p class="tld2">Actively participated in community service initiatives organised by Lions International as part of the CSSI programme. Led and collaborated in food distribution drives under the "Food for Hunger" programme for underprivileged children. Engaged in plantation activities promoting environmental awareness. Contributed to a Gaushala visit and donation drive in support of animal welfare. Developed strong values of teamwork, empathy, leadership, and social responsibility.</p>
+          <div class="tlts"><span><i class="fas fa-check"></i> Food for Hunger Programme</span><span><i class="fas fa-check"></i> Plantation Activities</span><span><i class="fas fa-check"></i> Gaushala Donation Drive</span><span><i class="fas fa-check"></i> Leadership &amp; Teamwork</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CERTIFICATIONS ═══ -->
+<section class="sec s2" id="certs">
+  <div class="con">
+    <div class="slbl"><span class="ll"></span>Certifications</div>
+    <h2 class="sh shc">Credentials &amp; Achievements</h2>
+    <div class="cg">
+      <div class="cc fu"><div class="ci"><i class="fas fa-certificate"></i></div><h3>CSSI Internship Certificate</h3><p>Awarded for successful completion of the Community Service and Social Internship programme under Lions International NGO.</p><span class="ciss"><i class="fas fa-award"></i> Lions International NGO</span></div>
+      <div class="cc fu"><div class="ci"><i class="fas fa-graduation-cap"></i></div><h3>Chemical Eng. Thermodynamics 1</h3><p>Completed online certification covering fundamental thermodynamic concepts applied to chemical engineering systems.</p><span class="ciss"><i class="fas fa-award"></i> Coursera</span></div>
+      <div class="cc fu"><div class="ci"><i class="fas fa-plane"></i></div><h3>Drone Technology Workshop</h3><p>Participation certificate for an intensive workshop on drone technology, UAV systems, and emerging aerospace applications.</p><span class="ciss"><i class="fas fa-award"></i> Workshop Participation</span></div>
+      <div class="cc fu"><div class="ci"><i class="fas fa-flask"></i></div><h3>Chem-O-Clave — PDEU</h3><p>Participation certificate from the inter-collegiate chemical engineering event hosted at Pandit Deendayal Energy University.</p><span class="ciss"><i class="fas fa-award"></i> PDEU, Gandhinagar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VISITS ═══ -->
+<section class="sec" id="visits">
+  <div class="con">
+    <div class="slbl"><span class="ll"></span>Industrial Visits</div>
+    <h2 class="sh shc">Field Exposure</h2>
+    <div class="vg">
+      <div class="vc fu"><div class="vi amul"><div class="vo"><i class="fas fa-cheese"></i></div></div><div class="vb"><h3>Amul Dairy</h3><p class="vloc"><i class="fas fa-map-marker-alt"></i> Anand, Gujarat</p><p class="vdesc">Observed large-scale dairy processing operations — from milk reception and pasteurisation to packaging and cold-chain logistics. Gained understanding of food-grade process standards and large-scale production management in the FMCG sector.</p><div class="vtg"><span>Food Engineering</span><span>Large-Scale Processing</span><span>Quality Control</span></div></div></div>
+      <div class="vc fu"><div class="vi iff"><div class="vo"><i class="fas fa-seedling"></i></div></div><div class="vb"><h3>IFFCO Plant</h3><p class="vloc"><i class="fas fa-map-marker-alt"></i> Kalol, Gujarat</p><p class="vdesc">Visited IFFCO's fertiliser manufacturing plant and studied ammonia synthesis, urea production, and the industrial scale of chemical operations. Connected classroom knowledge of reaction engineering with live industrial infrastructure.</p><div class="vtg"><span>Fertiliser Manufacturing</span><span>Ammonia Synthesis</span><span>Urea Production</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="sec s2" id="contact">
+  <div class="con">
+    <div class="slbl"><span class="ll"></span>Contact</div>
+    <h2 class="sh shc">Let's Connect</h2>
+    <p class="csub">Open to internships, collaborations, research projects, and conversations about chemical engineering.</p>
+    <div class="cog">
+      <div class="cocd fu"><div class="coic"><i class="fas fa-phone"></i></div><h4>Phone</h4><a href="tel:+918849867080">+91 88498 67080</a></div>
+      <div class="cocd fu"><div class="coic"><i class="fas fa-envelope"></i></div><h4>Email</h4><a href="/cdn-cgi/l/email-protection#6a0e0b120e1f0e020b1e5a5b2a0d070b030644090507"><span class="__cf_email__" data-cfemail="7713160f1302131f1603474637101a161e1b5914181a">[email&#160;protected]</span></a></div>
+      <div class="cocd fu"><div class="coic"><i class="fab fa-linkedin-in"></i></div><h4>LinkedIn</h4><a href="https://www.linkedin.com/in/dax-dudhat-512136260" target="_blank">Dax Dudhat</a></div>
+      <div class="cocd fu"><div class="coic"><i class="fas fa-map-marker-alt"></i></div><h4>Location</h4><span>Gandhinagar, Gujarat</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="fin">
+    <div class="flo">DD<span class="dot">.</span></div>
+    <p class="ft">Dax Dudhat &nbsp;·&nbsp; B.Tech Chemical Engineering &nbsp;·&nbsp; PDEU Gandhinagar</p>
+    <div class="fso">
+      <a href="/cdn-cgi/l/email-protection#30545148544554585144000170575d51595c1e535f5d"><i class="fas fa-envelope"></i></a>
+      <a href="tel:+918849867080"><i class="fas fa-phone"></i></a>
+      <a href="https://www.linkedin.com/in/dax-dudhat-512136260" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <p class="fc">© 2024 Dax Dudhat. Built with purpose.</p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Cursor
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.pc,.cc,.vc,.cocd').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cr.style.width='50px';cr.style.height='50px';cr.style.opacity='.3'});
+  el.addEventListener('mouseleave',()=>{cr.style.width='32px';cr.style.height='32px';cr.style.opacity='.55'});
+});
+
+// Nav
+const nav=document.getElementById('nav'),hbg=document.getElementById('hbg'),nl=document.getElementById('nl');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>50));
+hbg.addEventListener('click',()=>nl.classList.toggle('open'));
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)window.scrollTo({top:t.getBoundingClientRect().top+scrollY-72,behavior:'smooth'});
+  });
+});
+
+// Fade in on scroll
+const fo=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fu').forEach((el,i)=>{el.style.transitionDelay=(i%8)*.06+'s';fo.observe(el)});
+
+// Skill bars
+const bo=new IntersectionObserver(en=>en.forEach(e=>{
+  if(e.isIntersecting){const f=e.target.querySelector('.bf');if(f)setTimeout(()=>f.style.width=e.target.dataset.p+'%',180);bo.unobserve(e.target)}
+}),{threshold:.3});
+document.querySelectorAll('.sbi').forEach(el=>bo.observe(el));
+
+// Hero entrance
+window.addEventListener('load',()=>{
+  ['.htag','.hname','.htitle','.hdesc','.hcta','.hstats'].forEach((s,i)=>{
+    const el=document.querySelector(s);if(!el)return;
+    el.style.cssText='opacity:0;transform:translateY(22px)';
+    setTimeout(()=>el.style.cssText='opacity:1;transform:translateY(0);transition:opacity .8s ease,transform .8s ease',100+i*100);
+  });
+
+});
+
+// Project tilt
+document.querySelectorAll('.pc').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    const x=((e.clientX-r.left)
